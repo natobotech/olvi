@@ -16,6 +16,7 @@ It is designed to be maintainable for 20+ years.
 - Core + CLI: **working**.
 - Formats: **PCX (v1 initial)**.
 - Export: **PNG**.
+- Optional UI: **working** (local web UI + zero-dep C service, with a Get Formats module manager).
 
 ## Goals
 
@@ -38,9 +39,22 @@ It is designed to be maintainable for 20+ years.
 ./build/olvi.exe export samples/pcx/minimal_2x2_8bit.pcx out.png
 ```
 
+## Optional UI
+
+The CLI does not need it, but an optional local web UI can open files, show info,
+export PNGs and download additional format packages:
+
+```powershell
+./scripts/build_windows.ps1
+.\build\olvi-service.exe 8787
+# open http://127.0.0.1:8787/
+```
+
+See `docs/ui.md` for configuration, the HTTP API and module package format.
+
 ## Planned layout
 
-See `docs/architecture.md` and `docs/building.md`.
+See `docs/architecture.md`, `docs/building.md` and `docs/ui.md`.
 
 ## Installer choices (planned)
 

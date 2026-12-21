@@ -1,0 +1,9 @@
+{
+  "id": "tga",
+  "name": "Truevision TGA",
+  "version": "26.12.21-dev",
+  "build_flag": "-DOLVI_FMT_TGA",
+  "source": "formats/tga/tga.c",
+  "status": "preview",
+  "description": "Targa images (type 2/3/10/11). Decoder in development; package is a placeholder."
+}

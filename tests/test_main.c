@@ -177,6 +177,23 @@ static void test_pcx_truncated(void) {
     olvi_image_free(&img);
 }
 
+static void test_catalog(void) {
+    const OlviModuleInfo *m;
+    T_ASSERT("catalog has entries", olvi_module_count() >= 5);
+    T_ASSERT("find tga", (m = olvi_module_find("tga")) != NULL);
+    if (m) {
+        T_ASSERT("tga status available", m->status == OLVI_MODULE_DOWNLOADABLE);
+        T_ASSERT("tga has package", m->package != NULL);
+        T_ASSERT("tga not builtin", olvi_module_is_builtin("tga") == 0);
+    }
+    T_ASSERT("find pcx", (m = olvi_module_find("pcx")) != NULL);
+    if (m) T_ASSERT("pcx builtin", olvi_module_is_builtin("pcx") == 1);
+    T_ASSERT("find pict", (m = olvi_module_find("pict")) != NULL);
+    if (m) T_ASSERT("pict planned", m->status == OLVI_MODULE_PLANNED);
+    T_ASSERT("unknown module", olvi_module_find("nope") == NULL);
+    T_ASSERT("status name", strcmp(olvi_module_status_name(OLVI_MODULE_BUILTIN), "built-in") == 0);
+}
+
 int main(void) {
     /* ensure build dir exists for png test */
     /* (make creates build/; when running directly it may exist) */
@@ -189,6 +206,7 @@ int main(void) {
     test_pcx_decode_minimal();
     test_pcx_reject_bad();
     test_pcx_truncated();
+    test_catalog();
 
     printf("olvi tests: %d passed, %d failed\n", g_pass, g_fail);
     return g_fail ? 1 : 0;

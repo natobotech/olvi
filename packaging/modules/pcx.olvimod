@@ -1,0 +1,9 @@
+{
+  "id": "pcx",
+  "name": "ZSoft PCX",
+  "version": "26.12.21",
+  "build_flag": "-DOLVI_FMT_PCX",
+  "source": "formats/pcx/pcx.c",
+  "status": "built-in",
+  "description": "Classic PC Paintbrush images (RLE, 1/4/8 bpp)."
+}

@@ -5,11 +5,17 @@ cd "$ROOT"
 mkdir -p build
 CC=${CC:-cc}
 CFLAGS="-std=c11 -Wall -Wextra -Wpedantic -O2 -Iinclude -DOLVI_FMT_PCX -DOLVI_EXPORTER_PNG"
+CORE="src/core/error.c src/core/limits.c src/core/io.c src/core/image.c src/core/registry.c src/core/catalog.c src/core/olvi.c src/exporters/png/png_export.c formats/pcx/pcx.c"
 OBJS=""
-for f in src/core/error.c src/core/limits.c src/core/io.c src/core/image.c src/core/registry.c src/core/olvi.c src/exporters/png/png_export.c formats/pcx/pcx.c apps/cli/main.c; do
+for f in $CORE; do
   o=build/$(basename ${f%.c}).o
   $CC $CFLAGS -c "$f" -o "$o"
   OBJS="$OBJS $o"
 done
-$CC -std=c11 -Wall -Wextra -Wpedantic -O2 -o build/olvi $OBJS
-echo "Built build/olvi"
+
+$CC $CFLAGS -c apps/cli/main.c -o build/main_cli.o
+$CC -std=c11 -Wall -Wextra -Wpedantic -O2 -o build/olvi $OBJS build/main_cli.o
+
+$CC $CFLAGS -c apps/service/olvi_service.c -o build/olvi_service.o
+$CC -std=c11 -Wall -Wextra -Wpedantic -O2 -o build/olvi-service $OBJS build/olvi_service.o
+echo "Built build/olvi and build/olvi-service"

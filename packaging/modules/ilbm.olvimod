@@ -1,0 +1,9 @@
+{
+  "id": "ilbm",
+  "name": "IFF / ILBM",
+  "version": "26.12.21-dev",
+  "build_flag": "-DOLVI_FMT_ILBM",
+  "source": "formats/ilbm/ilbm.c",
+  "status": "preview",
+  "description": "Amiga interleaved bitmaps. Decoder in development; package is a placeholder."
+}

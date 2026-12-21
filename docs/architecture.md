@@ -15,6 +15,7 @@
    - Limits (`limits.c`) — hard caps on dimensions/decoded bytes/input size.
    - Canonical image (`image.c`) — RGBA8/RGB8/GRAY8/INDEX8.
    - Registry/dispatch (`registry.c`, `olvi.c`) — detects by content, decodes via module.
+   - Module catalog (`catalog.c`) — metadata for the optional UI's download panel.
 
 2. **Format modules (`formats/<name>/`)**
    - Each format implements `OlviFormat` (`probe`, `decode`).
@@ -27,7 +28,8 @@
 
 4. **Frontends (`apps/`)**
    - `cli` — required, zero deps.
-   - `viewer` — optional (planned, SDL2 behind boundary).
+   - `service` + `ui/` — optional local web UI; C HTTP service wraps the core.
+   - `viewer` — optional (planned, native WebView or SDL2 behind a boundary).
 
 ## Data flow
 

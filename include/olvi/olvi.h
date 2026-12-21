@@ -2,6 +2,7 @@
 #define OLVI_H
 
 #include <stddef.h>
+#include "olvi/catalog.h"
 #include "olvi/error.h"
 #include "olvi/exporter.h"
 #include "olvi/format.h"
