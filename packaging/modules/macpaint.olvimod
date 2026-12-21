@@ -1,9 +1,9 @@
 {
   "id": "macpaint",
   "name": "MacPaint",
-  "version": "26.12.21-dev",
+  "version": "26.12.21",
   "build_flag": "-DOLVI_FMT_MACPAINT",
   "source": "formats/macpaint/macpaint.c",
-  "status": "preview",
-  "description": "Classic MacPaint documents. Decoder in development; package is a placeholder."
+  "status": "built-in",
+  "description": "Classic MacPaint 576x720 1-bit images (PackBits)."
 }

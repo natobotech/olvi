@@ -268,6 +268,53 @@ static void test_ilbm_reject_bad(void) {
     olvi_image_free(&img);
 }
 
+static size_t make_macpaint_white(uint8_t *buf, size_t cap) {
+    size_t pos = 0;
+    uint32_t remaining = 72u * 720u;
+    memset(buf, 0, cap);
+    buf[3] = 2; /* version */
+    pos = 512;
+    while (remaining > 0) {
+        uint32_t n = remaining >= 128 ? 128 : remaining;
+        buf[pos++] = (uint8_t)((256u - (n - 1u)) & 0xff);
+        buf[pos++] = 0x00;
+        remaining -= n;
+    }
+    return pos;
+}
+
+static void test_macpaint_decode_minimal(void) {
+    uint8_t mp[2000];
+    size_t sz;
+    OlviReader r; OlviImage img; OlviErrorInfo err; OlviError e; OlviLimits lim;
+    const OlviFormat *fmt = olvi_format_find("macpaint");
+    T_ASSERT("macpaint format registered", fmt != NULL);
+    if (!fmt) return;
+    sz = make_macpaint_white(mp, sizeof(mp));
+    lim = olvi_limits_default(); olvi_error_clear(&err); olvi_image_init(&img);
+    e = olvi_reader_from_memory(&r, mp, sz); T_EQ_INT("mem reader", e, OLVI_OK);
+    e = fmt->decode(&r, &img, &lim, &err);
+    T_EQ_INT("macpaint decode ok", e, OLVI_OK);
+    T_EQ_INT("w", img.width, 576);
+    T_EQ_INT("h", img.height, 720);
+    T_EQ_INT("white pixel", img.pixels[0], 255);
+    olvi_image_free(&img);
+}
+
+static void test_macpaint_reject_bad(void) {
+    uint8_t mp[600];
+    OlviReader r; OlviImage img; OlviErrorInfo err; OlviError e; OlviLimits lim;
+    const OlviFormat *fmt = olvi_format_find("macpaint");
+    if (!fmt) return;
+    memset(mp, 0, sizeof(mp));
+    mp[3] = 2;
+    lim = olvi_limits_default(); olvi_error_clear(&err); olvi_image_init(&img);
+    olvi_reader_from_memory(&r, mp, sizeof(mp));
+    e = fmt->decode(&r, &img, &lim, &err);
+    T_ASSERT("truncated macpaint rejected", e != OLVI_OK);
+    olvi_image_free(&img);
+}
+
 static void test_catalog(void) {
     const OlviModuleInfo *m;
     T_ASSERT("catalog has entries", olvi_module_count() >= 5);
@@ -301,6 +348,8 @@ int main(void) {
     test_tga_reject_bad();
     test_ilbm_decode_minimal();
     test_ilbm_reject_bad();
+    test_macpaint_decode_minimal();
+    test_macpaint_reject_bad();
     test_catalog();
 
     printf("olvi tests: %d passed, %d failed\n", g_pass, g_fail);

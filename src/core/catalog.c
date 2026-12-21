@@ -25,8 +25,8 @@ static const OlviModuleInfo g_modules[] = {
     },
     {
         "macpaint", "MacPaint",
-        "Classic Macintosh MacPaint documents. Package available.",
-        "pnt", OLVI_MODULE_DOWNLOADABLE, "macpaint.olvimod", "-DOLVI_FMT_MACPAINT"
+        "Classic Macintosh MacPaint documents.",
+        "pnt,mac,paint", OLVI_MODULE_DOWNLOADABLE, "macpaint.olvimod", "-DOLVI_FMT_MACPAINT"
     },
     {
         "pict", "Apple PICT",
