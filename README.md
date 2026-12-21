@@ -1,13 +1,21 @@
 # OLVI (Old Files Viewer)
 
+<p align="center">
+  <img src="assets/banner.png" alt="OLVI - Old Files Viewer" width="100%" />
+</p>
+
+<p align="center">
+  <img src="assets/olvi_logo_v2.svg" alt="OLVI logo" width="128" />
+</p>
+
 OLVI is an open-source app that opens old and abandoned file formats and exports them to modern ones.
 It is designed to be maintainable for 20+ years.
 
-## Status (v0 / step 1 scaffold)
+## Status (v1 / PCX)
 
-- Core + CLI skeleton: **in progress**.
-- Formats: **PCX planned first** (not implemented yet).
-- Export: **PNG planned first**.
+- Core + CLI: **working**.
+- Formats: **PCX (v1 initial)**.
+- Export: **PNG**.
 
 ## Goals
 
@@ -17,6 +25,18 @@ It is designed to be maintainable for 20+ years.
 - **CLI first**, then a simple viewer.
 - **Windows and Linux first**, with Mac/phones/older systems later.
 - **Safe by default**: every file is untrusted; checked sizes/bounds; clear errors (no crashes).
+
+## Quick start
+
+```sh
+# build (Windows PowerShell)
+./scripts/build_windows.ps1
+
+# detect / info / export
+./build/olvi.exe detect samples/pcx/minimal_2x2_8bit.pcx
+./build/olvi.exe info samples/pcx/minimal_2x2_8bit.pcx
+./build/olvi.exe export samples/pcx/minimal_2x2_8bit.pcx out.png
+```
 
 ## Planned layout
 
