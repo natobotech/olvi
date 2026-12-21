@@ -387,6 +387,7 @@ static void api_modules(olvi_socket s) {
         buf_puts(&b, ",\"description\":"); json_string(&b, m->description);
         buf_puts(&b, ",\"extensions\":"); json_string(&b, m->extensions);
         buf_puts(&b, ",\"status\":"); json_string(&b, olvi_module_status_name(m->status));
+        buf_puts(&b, ",\"build_flag\":"); json_string(&b, m->build_flag ? m->build_flag : "");
         buf_puts(&b, ",\"builtin\":"); buf_puts(&b, builtin ? "true" : "false");
         buf_puts(&b, ",\"installed\":"); buf_puts(&b, installed ? "true" : "false");
         buf_printf(&b, ",\"has_package\":%s}", (m->package && *m->package) ? "true" : "false");
@@ -527,7 +528,7 @@ static void api_info(olvi_socket s, const OlviBuf *req) {
     buf_free(&b);
 }
 
-static void api_export(olvi_socket s, const OlviBuf *req) {
+static void api_export_or_preview(olvi_socket s, const OlviBuf *req, int download) {
     OlviReader r;
     OlviImage img;
     OlviErrorInfo err;
@@ -545,6 +546,7 @@ static void api_export(olvi_socket s, const OlviBuf *req) {
         send_error(s, 500, "Path too long");
         return;
     }
+    olvi_mkdir(g_modules_dir);
     olvi_mkdir(dir);
     png = olvi_exporter_find("png");
     if (!png) { send_error(s, 500, "PNG exporter not compiled in"); return; }
@@ -574,9 +576,10 @@ static void api_export(olvi_socket s, const OlviBuf *req) {
     if (ec != OLVI_OK || !read_whole_file(tmp, &out, OLVI_MAX_STATIC)) {
         send_error(s, 500, "PNG export failed");
     } else {
-        send_response(s, 200, "image/png",
-                      "Content-Disposition: attachment; filename=\"olvi-export.png\"\r\n",
-                      out.data, out.len);
+        const char *disp = download
+            ? "Content-Disposition: attachment; filename=\"olvi-export.png\"\r\n"
+            : "Content-Disposition: inline; filename=\"olvi-preview.png\"\r\n";
+        send_response(s, 200, "image/png", disp, out.data, out.len);
     }
     remove(tmp);
 export_done:
@@ -703,8 +706,10 @@ static void handle_client(olvi_socket s) {
         api_detect(s, &req.body);
     } else if (strcmp(req.path, "/api/info") == 0 && strcmp(req.method, "POST") == 0) {
         api_info(s, &req.body);
+    } else if (strcmp(req.path, "/api/preview") == 0 && strcmp(req.method, "POST") == 0) {
+        api_export_or_preview(s, &req.body, 0);
     } else if (strcmp(req.path, "/api/export") == 0 && strcmp(req.method, "POST") == 0) {
-        api_export(s, &req.body);
+        api_export_or_preview(s, &req.body, 1);
     } else if (strncmp(req.path, "/api/", 5) == 0) {
         send_error(s, 404, "Unknown API endpoint");
     } else {

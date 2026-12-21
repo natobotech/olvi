@@ -11,27 +11,27 @@ static const OlviModuleInfo g_modules[] = {
     {
         "pcx", "ZSoft PCX",
         "Classic PC Paintbrush images. Built in and ready to use.",
-        "pcx", OLVI_MODULE_BUILTIN, "pcx.olvimod"
+        "pcx", OLVI_MODULE_BUILTIN, "pcx.olvimod", "-DOLVI_FMT_PCX"
     },
     {
         "tga", "Truevision TGA",
         "Targa images from games, scanners and 3D tools. Package available.",
-        "tga, targa", OLVI_MODULE_DOWNLOADABLE, "tga.olvimod"
+        "tga, targa", OLVI_MODULE_DOWNLOADABLE, "tga.olvimod", "-DOLVI_FMT_TGA"
     },
     {
         "ilbm", "IFF / ILBM",
         "Amiga interleaved bitmap images. Package available.",
-        "iff, ilbm, lbm", OLVI_MODULE_DOWNLOADABLE, "ilbm.olvimod"
+        "iff, ilbm, lbm", OLVI_MODULE_DOWNLOADABLE, "ilbm.olvimod", "-DOLVI_FMT_ILBM"
     },
     {
         "macpaint", "MacPaint",
         "Classic Macintosh MacPaint documents. Package available.",
-        "pnt", OLVI_MODULE_DOWNLOADABLE, "macpaint.olvimod"
+        "pnt", OLVI_MODULE_DOWNLOADABLE, "macpaint.olvimod", "-DOLVI_FMT_MACPAINT"
     },
     {
         "pict", "Apple PICT",
         "QuickDraw PICT pictures. Complex; not released yet.",
-        "pict, pct", OLVI_MODULE_PLANNED, NULL
+        "pict, pct", OLVI_MODULE_PLANNED, NULL, "-DOLVI_FMT_PICT"
     }
 };
 

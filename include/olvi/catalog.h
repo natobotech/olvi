@@ -29,6 +29,7 @@ typedef struct OlviModuleInfo {
     const char *extensions;  /* informational */
     OlviModuleStatus status;
     const char *package;     /* filename under packaging/modules/, or NULL */
+    const char *build_flag;  /* compile-time flag, e.g. -DOLVI_FMT_TGA */
 } OlviModuleInfo;
 
 size_t olvi_module_count(void);

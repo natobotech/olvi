@@ -55,9 +55,31 @@
     if (e.dataTransfer.files[0]) loadFile(e.dataTransfer.files[0]);
   });
 
+  function showPreview(blob) {
+    var img = $('preview-img');
+    var empty = $('preview-empty');
+    if (img.dataset.url) URL.revokeObjectURL(img.dataset.url);
+    var url = URL.createObjectURL(blob);
+    img.dataset.url = url;
+    img.src = url;
+    img.hidden = false;
+    empty.hidden = true;
+  }
+
+  function clearPreview(msg) {
+    var img = $('preview-img');
+    var empty = $('preview-empty');
+    if (img.dataset.url) { URL.revokeObjectURL(img.dataset.url); img.dataset.url = ''; }
+    img.removeAttribute('src');
+    img.hidden = true;
+    empty.hidden = false;
+    empty.textContent = msg || 'Preview will appear here.';
+  }
+
   function loadFile(file) {
     currentFile = file;
     setStatus('Reading…');
+    clearPreview('Decoding preview…');
     var reader = new FileReader();
     reader.onload = function () {
       currentBytes = new Uint8Array(reader.result);
@@ -71,7 +93,7 @@
       setStatus('');
       inspect();
     };
-    reader.onerror = function () { setStatus('Could not read file.', 'error'); };
+    reader.onerror = function () { setStatus('Could not read file.', 'error'); clearPreview('Could not read file.'); };
     reader.readAsArrayBuffer(file);
   }
 
@@ -85,20 +107,27 @@
       if (!d.ok || !d.detected) {
         badge.textContent = 'unknown';
         badge.className = 'badge warn';
+        clearPreview('No preview (format not recognized).');
         setStatus(d.error || 'No enabled format recognized this file.', 'error');
         return;
       }
       badge.textContent = d.name + ' (' + d.confidence + '%)';
       badge.className = 'badge ok';
       return postBytes('/api/info', currentBytes).then(function (info) {
-        if (!info.ok) { setStatus(info.error, 'error'); return; }
+        if (!info.ok) { clearPreview('Could not decode image.'); setStatus(info.error, 'error'); return; }
         $('info-format').textContent = info.name;
         $('info-dims').textContent = info.width + ' × ' + info.height;
         $('info-pixels').textContent = info.format;
         $('info-bytes').textContent = fmtBytes(info.bytes);
-        setStatus('Ready to export.', 'ok');
+        setStatus('Rendering preview…');
+        return fetch('/api/preview', { method: 'POST', headers: { 'Content-Type': 'application/octet-stream' }, body: currentBytes })
+          .then(function (r) {
+            var ct = r.headers.get('Content-Type') || '';
+            if (ct.indexOf('image/png') === 0) return r.blob().then(function (blob) { showPreview(blob); setStatus('Ready to export.', 'ok'); });
+            return r.json().then(function (j) { clearPreview('Preview unavailable.'); setStatus(j.error || 'Preview failed.', 'error'); });
+          });
       });
-    }).catch(function (e) { setStatus('Service error: ' + e.message, 'error'); });
+    }).catch(function (e) { clearPreview('Preview unavailable.'); setStatus('Service error: ' + e.message, 'error'); });
   }
 
   $('export-btn').addEventListener('click', function () {
@@ -151,12 +180,14 @@
       card.innerHTML =
         '<h3></h3>' +
         '<p class="desc"></p>' +
-        '<div class="meta"></div>' +
+        '<div class="meta meta-ext"></div>' +
+        '<div class="meta meta-flag"></div>' +
         '<div class="row"><span class="pill ' + m.status + '">' + m.status + '</span>' +
         '<span class="spacer"></span>' + action + '</div>';
       card.querySelector('h3').textContent = m.name;
       card.querySelector('.desc').textContent = m.description;
-      card.querySelector('.meta').textContent = ext ? 'Extensions: ' + ext : 'Content-based detection';
+      card.querySelector('.meta-ext').textContent = ext ? 'Extensions: ' + ext : 'Content-based detection';
+      card.querySelector('.meta-flag').textContent = m.build_flag ? ('Build flag: ' + m.build_flag) : '';
       host.appendChild(card);
     });
 
