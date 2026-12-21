@@ -386,7 +386,8 @@ static void api_modules(olvi_socket s) {
         buf_puts(&b, ",\"name\":"); json_string(&b, m->name);
         buf_puts(&b, ",\"description\":"); json_string(&b, m->description);
         buf_puts(&b, ",\"extensions\":"); json_string(&b, m->extensions);
-        buf_puts(&b, ",\"status\":"); json_string(&b, olvi_module_status_name(m->status));
+        buf_puts(&b, ",\"status\":");
+        json_string(&b, olvi_module_status_name(builtin ? OLVI_MODULE_BUILTIN : m->status));
         buf_puts(&b, ",\"build_flag\":"); json_string(&b, m->build_flag ? m->build_flag : "");
         buf_puts(&b, ",\"builtin\":"); buf_puts(&b, builtin ? "true" : "false");
         buf_puts(&b, ",\"installed\":"); buf_puts(&b, installed ? "true" : "false");

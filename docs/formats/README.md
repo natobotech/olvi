@@ -2,8 +2,8 @@
 
 | Format | ID | Status | Notes |
 |---|---|---:|---|
-| ZSoft PCX | pcx | v1 (in progress) | Common PCX variants; see pcx.md |
-| Truevision TGA | tga | planned | next |
-| IFF/ILBM | ilbm | planned | after TGA |
+| ZSoft PCX | pcx | v1 | Common PCX variants; see pcx.md |
+| Truevision TGA | tga | v1 | Common TGA variants; see tga.md |
+| IFF/ILBM | ilbm | planned | next |
 | MacPaint | macpaint | planned | after ILBM |
 | PICT | pict | much later | complex; deferred |

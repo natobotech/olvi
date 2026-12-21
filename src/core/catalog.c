@@ -15,7 +15,7 @@ static const OlviModuleInfo g_modules[] = {
     },
     {
         "tga", "Truevision TGA",
-        "Targa images from games, scanners and 3D tools. Package available.",
+        "Targa images from games, scanners and 3D tools.",
         "tga, targa", OLVI_MODULE_DOWNLOADABLE, "tga.olvimod", "-DOLVI_FMT_TGA"
     },
     {

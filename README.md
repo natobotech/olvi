@@ -14,9 +14,9 @@ It is designed to be maintainable for 20+ years.
 ## Status (v1 / PCX)
 
 - Core + CLI: **working**.
-- Formats: **PCX (v1 initial)**.
+- Formats: **PCX (v1), TGA (v1 initial)**.
 - Export: **PNG**.
-- Optional UI: **working** (local web UI + zero-dep C service, with a Get Formats module manager).
+- Optional UI: **working** (local web UI + zero-dep C service, with preview and a Get Formats module manager).
 
 ## Goals
 

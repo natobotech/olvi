@@ -5,6 +5,9 @@
 #if defined(OLVI_FMT_PCX)
 extern const OlviFormat olvi_format_pcx;
 #endif
+#if defined(OLVI_FMT_TGA)
+extern const OlviFormat olvi_format_tga;
+#endif
 
 /* Exporters */
 #if defined(OLVI_EXPORTER_PNG)
@@ -14,6 +17,9 @@ extern const OlviExporter olvi_exporter_png;
 static const OlviFormat *const g_formats[] = {
 #if defined(OLVI_FMT_PCX)
     &olvi_format_pcx,
+#endif
+#if defined(OLVI_FMT_TGA)
+    &olvi_format_tga,
 #endif
     NULL
 };

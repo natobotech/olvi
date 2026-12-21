@@ -177,14 +177,57 @@ static void test_pcx_truncated(void) {
     olvi_image_free(&img);
 }
 
+static void make_tga24(uint8_t *buf) {
+    memset(buf, 0, 30);
+    buf[2]=2; buf[12]=2; buf[14]=2; buf[16]=24; buf[17]=0x20;
+    buf[18]=0; buf[19]=0; buf[20]=255;  /* red */
+    buf[21]=0; buf[22]=255; buf[23]=0;  /* green */
+    buf[24]=255; buf[25]=0; buf[26]=0;  /* blue */
+    buf[27]=255; buf[28]=255; buf[29]=255; /* white */
+}
+
+static void test_tga_decode_minimal(void) {
+    uint8_t tga[30];
+    OlviReader r; OlviImage img; OlviErrorInfo err; OlviError e; OlviLimits lim;
+    const OlviFormat *fmt = olvi_format_find("tga");
+    T_ASSERT("tga format registered", fmt != NULL);
+    if (!fmt) return;
+    make_tga24(tga);
+    lim = olvi_limits_default();
+    olvi_error_clear(&err);
+    olvi_image_init(&img);
+    e = olvi_reader_from_memory(&r, tga, sizeof(tga));
+    T_EQ_INT("mem reader", e, OLVI_OK);
+    e = fmt->decode(&r, &img, &lim, &err);
+    T_EQ_INT("tga decode ok", e, OLVI_OK);
+    T_EQ_INT("w", img.width, 2);
+    T_EQ_INT("h", img.height, 2);
+    T_EQ_INT("red r", img.pixels[0], 255);
+    T_EQ_INT("green g", img.pixels[5], 255);
+    T_EQ_INT("blue b", img.pixels[10], 255);
+    olvi_image_free(&img);
+}
+
+static void test_tga_reject_bad(void) {
+    uint8_t tga[30]; OlviReader r; OlviImage img; OlviErrorInfo err; OlviError e; OlviLimits lim;
+    const OlviFormat *fmt = olvi_format_find("tga");
+    if (!fmt) return;
+    make_tga24(tga); tga[2] = 99;
+    lim = olvi_limits_default(); olvi_error_clear(&err); olvi_image_init(&img);
+    olvi_reader_from_memory(&r, tga, sizeof(tga));
+    e = fmt->decode(&r, &img, &lim, &err);
+    T_ASSERT("bad tga rejected", e != OLVI_OK);
+    olvi_image_free(&img);
+}
+
 static void test_catalog(void) {
     const OlviModuleInfo *m;
     T_ASSERT("catalog has entries", olvi_module_count() >= 5);
     T_ASSERT("find tga", (m = olvi_module_find("tga")) != NULL);
     if (m) {
-        T_ASSERT("tga status available", m->status == OLVI_MODULE_DOWNLOADABLE);
         T_ASSERT("tga has package", m->package != NULL);
-        T_ASSERT("tga not builtin", olvi_module_is_builtin("tga") == 0);
+        /* built-in status depends on compile flags; in this build TGA is enabled */
+        T_ASSERT("tga builtin in this build", olvi_module_is_builtin("tga") == 1);
     }
     T_ASSERT("find pcx", (m = olvi_module_find("pcx")) != NULL);
     if (m) T_ASSERT("pcx builtin", olvi_module_is_builtin("pcx") == 1);
@@ -206,6 +249,8 @@ int main(void) {
     test_pcx_decode_minimal();
     test_pcx_reject_bad();
     test_pcx_truncated();
+    test_tga_decode_minimal();
+    test_tga_reject_bad();
     test_catalog();
 
     printf("olvi tests: %d passed, %d failed\n", g_pass, g_fail);

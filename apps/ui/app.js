@@ -167,6 +167,7 @@
       card.className = 'card';
       var ext = m.extensions ? m.extensions.replace(/,/g, ', ') : '';
       var action = '';
+      var status = m.builtin ? 'built-in' : m.status;
       if (m.builtin) {
         action = '<span class="pill built-in">included</span>';
       } else if (m.status === 'planned') {
@@ -182,7 +183,7 @@
         '<p class="desc"></p>' +
         '<div class="meta meta-ext"></div>' +
         '<div class="meta meta-flag"></div>' +
-        '<div class="row"><span class="pill ' + m.status + '">' + m.status + '</span>' +
+        '<div class="row"><span class="pill ' + status + '">' + status + '</span>' +
         '<span class="spacer"></span>' + action + '</div>';
       card.querySelector('h3').textContent = m.name;
       card.querySelector('.desc').textContent = m.description;
