@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "choices": {
+    "full": {
+      "formats": [
+        "pcx",
+        "tga",
+        "ilbm",
+        "macpaint"
+      ],
+      "exporters": [
+        "png"
+      ],
+      "apps": [
+        "cli",
+        "viewer"
+      ]
+    },
+    "operational": {
+      "default": true,
+      "formats": [
+        "pcx",
+        "tga",
+        "ilbm",
+        "macpaint"
+      ],
+      "exporters": [
+        "png"
+      ],
+      "apps": [
+        "cli",
+        "viewer"
+      ]
+    },
+    "choose_your_own": {
+      "formats": [
+        "pcx",
+        "tga",
+        "ilbm",
+        "macpaint"
+      ],
+      "exporters": [
+        "png"
+      ],
+      "apps": [
+        "cli",
+        "viewer"
+      ]
+    }
+  },
+  "notes": "Only pcx/png/cli are implemented in v1; others are planned."
+}
