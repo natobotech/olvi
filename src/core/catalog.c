@@ -20,7 +20,7 @@ static const OlviModuleInfo g_modules[] = {
     },
     {
         "ilbm", "IFF / ILBM",
-        "Amiga interleaved bitmap images. Package available.",
+        "Amiga interleaved bitmap images.",
         "iff, ilbm, lbm", OLVI_MODULE_DOWNLOADABLE, "ilbm.olvimod", "-DOLVI_FMT_ILBM"
     },
     {

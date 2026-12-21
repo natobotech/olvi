@@ -4,8 +4,8 @@ ROOT=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
 cd "$ROOT"
 mkdir -p build
 CC=${CC:-cc}
-CFLAGS="-std=c11 -Wall -Wextra -Wpedantic -O2 -Iinclude -DOLVI_FMT_PCX -DOLVI_FMT_TGA -DOLVI_EXPORTER_PNG"
-CORE="src/core/error.c src/core/limits.c src/core/io.c src/core/image.c src/core/registry.c src/core/catalog.c src/core/olvi.c src/exporters/png/png_export.c formats/pcx/pcx.c formats/tga/tga.c"
+CFLAGS="-std=c11 -Wall -Wextra -Wpedantic -O2 -Iinclude -DOLVI_FMT_PCX -DOLVI_FMT_TGA -DOLVI_FMT_ILBM -DOLVI_EXPORTER_PNG"
+CORE="src/core/error.c src/core/limits.c src/core/io.c src/core/image.c src/core/registry.c src/core/catalog.c src/core/olvi.c src/exporters/png/png_export.c formats/pcx/pcx.c formats/tga/tga.c formats/ilbm/ilbm.c"
 OBJS=""
 for f in $CORE; do
   o=build/$(basename ${f%.c}).o

@@ -220,6 +220,54 @@ static void test_tga_reject_bad(void) {
     olvi_image_free(&img);
 }
 
+static void make_ilbm2(uint8_t *buf, size_t *out_size) {
+    /* minimal FORM ILBM 2x2 2-plane */
+    static const uint8_t d[] = {
+        'F','O','R','M', 0,0,0,68,
+        'I','L','B','M',
+        'B','M','H','D', 0,0,0,20,
+        0,2, 0,2, 0,0, 0,0, 2,0,0,0, 0,0, 1,1, 0,2, 0,2,
+        'C','M','A','P', 0,0,0,12,
+        255,0,0, 0,255,0, 0,0,255, 255,255,255,
+        'B','O','D','Y', 0,0,0,8,
+        0x40,0x00, 0x00,0x00, 0x40,0x00, 0xC0,0x00
+    };
+    memcpy(buf, d, sizeof(d));
+    *out_size = sizeof(d);
+}
+
+static void test_ilbm_decode_minimal(void) {
+    uint8_t ilbm[128]; size_t sz=0; OlviReader r; OlviImage img; OlviErrorInfo err; OlviError e; OlviLimits lim;
+    const OlviFormat *fmt = olvi_format_find("ilbm");
+    T_ASSERT("ilbm format registered", fmt != NULL);
+    if (!fmt) return;
+    make_ilbm2(ilbm, &sz);
+    lim = olvi_limits_default(); olvi_error_clear(&err); olvi_image_init(&img);
+    e = olvi_reader_from_memory(&r, ilbm, sz); T_EQ_INT("mem reader", e, OLVI_OK);
+    e = fmt->decode(&r, &img, &lim, &err);
+    T_EQ_INT("ilbm decode ok", e, OLVI_OK);
+    T_EQ_INT("w", img.width, 2);
+    T_EQ_INT("h", img.height, 2);
+    T_EQ_INT("red", img.pixels[0], 255);
+    T_EQ_INT("green", img.pixels[5], 255);
+    T_EQ_INT("blue", img.pixels[10], 255);
+    T_EQ_INT("white", img.pixels[12], 255);
+    olvi_image_free(&img);
+}
+
+static void test_ilbm_reject_bad(void) {
+    uint8_t ilbm[128]; size_t sz=0; OlviReader r; OlviImage img; OlviErrorInfo err; OlviError e; OlviLimits lim;
+    const OlviFormat *fmt = olvi_format_find("ilbm");
+    if (!fmt) return;
+    make_ilbm2(ilbm, &sz);
+    ilbm[8] = 'X'; /* break form type */
+    lim = olvi_limits_default(); olvi_error_clear(&err); olvi_image_init(&img);
+    olvi_reader_from_memory(&r, ilbm, sz);
+    e = fmt->decode(&r, &img, &lim, &err);
+    T_ASSERT("bad ilbm rejected", e != OLVI_OK);
+    olvi_image_free(&img);
+}
+
 static void test_catalog(void) {
     const OlviModuleInfo *m;
     T_ASSERT("catalog has entries", olvi_module_count() >= 5);
@@ -251,6 +299,8 @@ int main(void) {
     test_pcx_truncated();
     test_tga_decode_minimal();
     test_tga_reject_bad();
+    test_ilbm_decode_minimal();
+    test_ilbm_reject_bad();
     test_catalog();
 
     printf("olvi tests: %d passed, %d failed\n", g_pass, g_fail);
