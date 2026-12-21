@@ -50,6 +50,13 @@ export PNGs and download additional format packages:
 # open http://127.0.0.1:8787/
 ```
 
+Optional Windows desktop host (WebView2, starts the same local service):
+
+```powershell
+dotnet build .\apps\viewer-win\Olvi.Viewer.csproj -c Release
+.\apps\viewer-win\bin\Release\net10.0-windows\olvi-view.exe
+```
+
 See `docs/ui.md` for configuration, the HTTP API and module package format.
 
 ## Planned layout
@@ -61,6 +68,9 @@ See `docs/architecture.md`, `docs/building.md` and `docs/ui.md`.
 - **Full** — core + CLI + viewer + all stable format modules.
 - **Operational (default)** — core + CLI + viewer + common/safe image modules.
 - **Choose Your Own** — select format modules.
+
+PICT remains deferred (complex/QuickDraw-heavy). New formats should be added as
+small modules, one at a time, with samples/fixtures/docs/tests.
 
 ## License
 

@@ -11,6 +11,9 @@ The optional UI is a small local web app served by a tiny C HTTP service. It is
 - The UI can be opened in a browser now and embedded in a native WebView host later
   without changing the API.
 
+An optional native Windows host (`apps/viewer-win`, WinForms + WebView2) can
+start `olvi-service.exe` and display the same UI in a desktop window.
+
 ## Run it
 
 ```powershell
@@ -27,6 +30,17 @@ Linux:
 ./scripts/build_linux.sh
 ./build/olvi-service 8787
 ```
+
+Optional Windows desktop host (WebView2):
+
+```powershell
+.\scripts\build_windows.ps1
+dotnet build .\apps\viewer-win\Olvi.Viewer.csproj -c Release
+.\apps\viewer-win\bin\Release\net10.0-windows\olvi-view.exe
+```
+
+The viewer finds `build/olvi-service.exe`, starts it on a random loopback port,
+and opens the UI in WebView2. It requires the Microsoft Edge WebView2 runtime.
 
 The service binds **127.0.0.1 only** and has no authentication; do not expose it
 to a network. Stop it with Ctrl+C.
