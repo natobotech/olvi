@@ -3,12 +3,12 @@ $root = Split-Path -Parent $PSScriptRoot
 Set-Location $root
 New-Item -ItemType Directory -Force -Path build | Out-Null
 $cc = if ($env:CC) { $env:CC } else { 'gcc' }
-$cflags = @('-std=c11','-Wall','-Wextra','-Wpedantic','-O2','-Iinclude','-DOLVI_FMT_PCX','-DOLVI_FMT_TGA','-DOLVI_FMT_ILBM','-DOLVI_FMT_MACPAINT','-DOLVI_EXPORTER_PNG')
+$cflags = @('-std=c11','-Wall','-Wextra','-Wpedantic','-O2','-Iinclude','-DOLVI_FMT_PCX','-DOLVI_FMT_TGA','-DOLVI_FMT_ILBM','-DOLVI_FMT_MACPAINT','-DOLVI_FMT_PICT','-DOLVI_EXPORTER_PNG')
 
 $core = @(
   'src/core/error.c','src/core/limits.c','src/core/io.c','src/core/image.c',
   'src/core/registry.c','src/core/catalog.c','src/core/olvi.c',
-  'src/exporters/png/png_export.c','formats/pcx/pcx.c','formats/tga/tga.c','formats/ilbm/ilbm.c','formats/macpaint/macpaint.c'
+  'src/exporters/png/png_export.c','formats/pcx/pcx.c','formats/tga/tga.c','formats/ilbm/ilbm.c','formats/macpaint/macpaint.c','formats/pict/pict.c'
 )
 
 $objs = @()

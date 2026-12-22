@@ -114,7 +114,15 @@
       badge.textContent = d.name + ' (' + d.confidence + '%)';
       badge.className = 'badge ok';
       return postBytes('/api/info', currentBytes).then(function (info) {
-        if (!info.ok) { clearPreview('Could not decode image.'); setStatus(info.error, 'error'); return; }
+        if (!info.ok) {
+          $('info-format').textContent = d.name || '—';
+          $('info-dims').textContent = '—';
+          $('info-pixels').textContent = '—';
+          $('info-bytes').textContent = '—';
+          clearPreview('No preview (decode not available for this format).');
+          setStatus(info.error || 'Decode failed.', 'error');
+          return;
+        }
         $('info-format').textContent = info.name;
         $('info-dims').textContent = info.width + ' × ' + info.height;
         $('info-pixels').textContent = info.format;

@@ -11,12 +11,15 @@
 OLVI is an open-source app that opens old and abandoned file formats and exports them to modern ones.
 It is designed to be maintainable for 20+ years.
 
-## Status (v1 / PCX)
+PICT decode is intentionally deferred (detect-only stub) because QuickDraw is complex; the rest of the listed formats decode and export to PNG.
+
+## Status
 
 - Core + CLI: **working**.
-- Formats: **PCX (v1), TGA (v1), IFF/ILBM (v1), MacPaint (v1 initial)**.
+- Formats: **PCX (v1), TGA (v1), IFF/ILBM (v1), MacPaint (v1)**. **PICT**: detect-only stub (decode deferred).
 - Export: **PNG**.
 - Optional UI: **working** (local web UI + zero-dep C service, with preview and a Get Formats module manager).
+- Optional Windows host: **working** (WinForms + WebView2, launches the local service).
 
 ## Goals
 
@@ -65,12 +68,13 @@ See `docs/architecture.md`, `docs/building.md` and `docs/ui.md`.
 
 ## Installer choices (planned)
 
-- **Full** — core + CLI + viewer + all stable format modules.
+- **Full** — core + CLI + viewer + all stable format modules (PICT is detect-only).
 - **Operational (default)** — core + CLI + viewer + common/safe image modules.
 - **Choose Your Own** — select format modules.
 
-PICT remains deferred (complex/QuickDraw-heavy). New formats should be added as
-small modules, one at a time, with samples/fixtures/docs/tests.
+PICT decode remains deferred (complex/QuickDraw-heavy); the module currently
+detects common v1/v2 files and returns a clear unsupported error. New formats
+should be added as small modules, one at a time, with samples/fixtures/docs/tests.
 
 ## License
 

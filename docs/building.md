@@ -23,12 +23,19 @@
 
 ## Manual
 ```sh
-gcc -std=c11 -Wall -Wextra -Wpedantic -O2 -Iinclude -DOLVI_FMT_PCX -DOLVI_EXPORTER_PNG   src/core/*.c src/exporters/png/png_export.c formats/pcx/pcx.c apps/cli/main.c -o build/olvi
+gcc -std=c11 -Wall -Wextra -Wpedantic -O2 -Iinclude \
+  -DOLVI_FMT_PCX -DOLVI_FMT_TGA -DOLVI_FMT_ILBM -DOLVI_FMT_MACPAINT -DOLVI_FMT_PICT \
+  -DOLVI_EXPORTER_PNG \
+  src/core/*.c src/exporters/png/png_export.c formats/*/*.c apps/cli/main.c -o build/olvi
 ```
 
 ## Optional format modules
 Enable/disable at compile time:
 - `-DOLVI_FMT_PCX` (PCX)
+- `-DOLVI_FMT_TGA` (TGA)
+- `-DOLVI_FMT_ILBM` (IFF/ILBM)
+- `-DOLVI_FMT_MACPAINT` (MacPaint)
+- `-DOLVI_FMT_PICT` (PICT, detect-only stub)
 
 Exporter:
 - `-DOLVI_EXPORTER_PNG` (built-in PNG)

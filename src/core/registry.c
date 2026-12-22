@@ -14,6 +14,9 @@ extern const OlviFormat olvi_format_ilbm;
 #if defined(OLVI_FMT_MACPAINT)
 extern const OlviFormat olvi_format_macpaint;
 #endif
+#if defined(OLVI_FMT_PICT)
+extern const OlviFormat olvi_format_pict;
+#endif
 
 /* Exporters */
 #if defined(OLVI_EXPORTER_PNG)
@@ -32,6 +35,9 @@ static const OlviFormat *const g_formats[] = {
 #endif
 #if defined(OLVI_FMT_MACPAINT)
     &olvi_format_macpaint,
+#endif
+#if defined(OLVI_FMT_PICT)
+    &olvi_format_pict,
 #endif
     NULL
 };

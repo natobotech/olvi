@@ -5,15 +5,16 @@
 
 static void usage(const char *argv0) {
     fprintf(stderr,
-        "OLVI (Old Files Viewer) - CLI\n\n"
+        "OLVI (Old Files Viewer) - CLI %s\n\n"
         "Usage:\n"
         "  %s detect <file>                 Detect format from contents\n"
         "  %s info <file>                   Detect and show image info\n"
         "  %s export <in> <out.png>         Decode and export to PNG\n"
         "  %s formats                       List enabled formats\n"
+        "  %s version                       Show version\n"
         "  %s help                          Show this help\n\n"
         "Safety: all inputs are treated as untrusted; invalid files fail with a clear error.\n",
-        argv0, argv0, argv0, argv0, argv0);
+        OLVI_VERSION_STRING, argv0, argv0, argv0, argv0, argv0, argv0);
 }
 
 static const char *pixel_format_name(OlviPixelFormat fmt) {
@@ -115,6 +116,10 @@ int main(int argc, char **argv) {
         usage(argv[0]); return 0;
     }
     if (strcmp(cmd, "formats") == 0) return cmd_formats();
+    if (strcmp(cmd, "version") == 0 || strcmp(cmd, "--version") == 0 || strcmp(cmd, "-v") == 0) {
+        printf("olvi %s\n", OLVI_VERSION_STRING);
+        return 0;
+    }
     if (strcmp(cmd, "detect") == 0) {
         if (argc != 3) { usage(argv[0]); return 2; }
         return cmd_detect(argv[2]);

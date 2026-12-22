@@ -2,7 +2,7 @@
   "version": 1,
   "choices": {
     "full": {
-      "formats": ["pcx", "tga", "ilbm", "macpaint"],
+      "formats": ["pcx", "tga", "ilbm", "macpaint", "pict"],
       "exporters": ["png"],
       "apps": ["cli", "service", "ui", "viewer"]
     },
@@ -13,7 +13,7 @@
       "apps": ["cli", "service", "ui", "viewer"]
     },
     "choose_your_own": {
-      "formats": ["pcx", "tga", "ilbm", "macpaint"],
+      "formats": ["pcx", "tga", "ilbm", "macpaint", "pict"],
       "exporters": ["png"],
       "apps": ["cli", "service", "ui", "viewer"]
     }
@@ -23,7 +23,7 @@
     "tga": { "status": "built-in", "package": "packaging/modules/tga.olvimod", "build_flag": "-DOLVI_FMT_TGA" },
     "ilbm": { "status": "built-in", "package": "packaging/modules/ilbm.olvimod", "build_flag": "-DOLVI_FMT_ILBM" },
     "macpaint": { "status": "built-in", "package": "packaging/modules/macpaint.olvimod", "build_flag": "-DOLVI_FMT_MACPAINT" },
-    "pict": { "status": "planned", "package": null, "build_flag": "-DOLVI_FMT_PICT" }
+    "pict": { "status": "stub", "package": "packaging/modules/pict.olvimod", "build_flag": "-DOLVI_FMT_PICT" }
   },
-  "notes": "PCX/TGA/ILBM/MacPaint and PNG export are implemented. PICT is deferred. Optional UI: apps/ui served by apps/service; optional Windows WebView2 host: apps/viewer-win."
+  "notes": "PCX/TGA/ILBM/MacPaint and PNG export are implemented. PICT is detect-only (decode deferred). Optional UI: apps/ui served by apps/service; optional Windows WebView2 host: apps/viewer-win."
 }

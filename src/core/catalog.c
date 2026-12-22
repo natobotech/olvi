@@ -30,8 +30,8 @@ static const OlviModuleInfo g_modules[] = {
     },
     {
         "pict", "Apple PICT",
-        "QuickDraw PICT pictures. Complex; not released yet.",
-        "pict, pct", OLVI_MODULE_PLANNED, NULL, "-DOLVI_FMT_PICT"
+        "QuickDraw PICT pictures. Detection only (decode deferred; complex format).",
+        "pict,pct,pic", OLVI_MODULE_DOWNLOADABLE, "pict.olvimod", "-DOLVI_FMT_PICT"
     }
 };
 

@@ -315,6 +315,35 @@ static void test_macpaint_reject_bad(void) {
     olvi_image_free(&img);
 }
 
+static void make_pict_v2(uint8_t *buf, size_t *out_size) {
+    memset(buf, 0, 530);
+    /* picSize=0 */
+    buf[512] = 0; buf[513] = 0;
+    /* frame top,left,bottom,right = 0,0,10,10 */
+    buf[514]=0; buf[515]=0; buf[516]=0; buf[517]=0; buf[518]=0; buf[519]=10; buf[520]=0; buf[521]=10;
+    /* VersionOp 0x0011, version opcode 0x02FF, version 2 */
+    buf[522]=0x00; buf[523]=0x11; buf[524]=0x02; buf[525]=0xFF; buf[526]=0x00; buf[527]=0x02;
+    *out_size = 528;
+}
+
+static void test_pict_detect_stub(void) {
+    uint8_t p[530]; size_t sz=0; OlviReader r; OlviImage img; OlviErrorInfo err; OlviError e; OlviLimits lim; int conf=0;
+    const OlviFormat *fmt = olvi_format_find("pict");
+    T_ASSERT("pict format registered", fmt != NULL);
+    if (!fmt) return;
+    make_pict_v2(p, &sz);
+    lim = olvi_limits_default(); olvi_error_clear(&err); olvi_image_init(&img);
+    e = olvi_reader_from_memory(&r, p, sz); T_EQ_INT("mem reader", e, OLVI_OK);
+    e = fmt->probe(&r, &conf, &err);
+    T_EQ_INT("pict probe ok", e, OLVI_OK);
+    T_ASSERT("pict confidence", conf >= 60);
+    r.pos = 0;
+    e = fmt->decode(&r, &img, &lim, &err);
+    T_EQ_INT("pict decode deferred", e, OLVI_ERR_UNSUPPORTED);
+    T_ASSERT("pict message", err.message[0] != '\0');
+    olvi_image_free(&img);
+}
+
 static void test_catalog(void) {
     const OlviModuleInfo *m;
     T_ASSERT("catalog has entries", olvi_module_count() >= 5);
@@ -327,7 +356,10 @@ static void test_catalog(void) {
     T_ASSERT("find pcx", (m = olvi_module_find("pcx")) != NULL);
     if (m) T_ASSERT("pcx builtin", olvi_module_is_builtin("pcx") == 1);
     T_ASSERT("find pict", (m = olvi_module_find("pict")) != NULL);
-    if (m) T_ASSERT("pict planned", m->status == OLVI_MODULE_PLANNED);
+    if (m) {
+        T_ASSERT("pict has package", m->package != NULL);
+        T_ASSERT("pict builtin in this build", olvi_module_is_builtin("pict") == 1);
+    }
     T_ASSERT("unknown module", olvi_module_find("nope") == NULL);
     T_ASSERT("status name", strcmp(olvi_module_status_name(OLVI_MODULE_BUILTIN), "built-in") == 0);
 }
@@ -350,6 +382,7 @@ int main(void) {
     test_ilbm_reject_bad();
     test_macpaint_decode_minimal();
     test_macpaint_reject_bad();
+    test_pict_detect_stub();
     test_catalog();
 
     printf("olvi tests: %d passed, %d failed\n", g_pass, g_fail);

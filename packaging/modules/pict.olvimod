@@ -1,0 +1,9 @@
+{
+  "id": "pict",
+  "name": "Apple PICT",
+  "version": "26.12.21",
+  "build_flag": "-DOLVI_FMT_PICT",
+  "source": "formats/pict/pict.c",
+  "status": "stub",
+  "description": "Apple QuickDraw PICT. v1 module detects common v1/v2 files; full decode is deferred (complex opcode stream)."
+}

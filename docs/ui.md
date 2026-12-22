@@ -60,7 +60,7 @@ to a network. Stop it with Ctrl+C.
 - Show detected format, dimensions, pixel format and decoded byte count.
 - **Export to PNG** — the browser downloads the PNG returned by the core.
 - **Get Formats** — browse the module catalog, see what is built in, download
-  available module packages, and remove them again.
+  available module packages, and remove them again. (Packages are descriptors; built-in decoders are compiled into the binary.)
 
 ## HTTP API
 
@@ -73,9 +73,10 @@ All `/api/*` responses are JSON unless noted.
 | GET | `/api/modules` | catalog with `builtin` / `installed` flags |
 | GET | `/api/module/install?id=<id>` | copy a bundled package into the modules dir |
 | GET | `/api/module/remove?id=<id>` | remove a locally installed package |
-| POST | `/api/detect` | raw file bytes → detected format |
-| POST | `/api/info` | raw file bytes → decoded image info |
-| POST | `/api/export` | raw file bytes → PNG bytes (`Content-Disposition: attachment`) |
+| POST | `/api/detect` | raw file bytes -> detected format |
+| POST | `/api/info` | raw file bytes -> decoded image info |
+| POST | `/api/preview` | raw file bytes -> PNG bytes (`Content-Disposition: inline`, for the UI preview) |
+| POST | `/api/export` | raw file bytes -> PNG bytes (`Content-Disposition: attachment`) |
 
 Errors are returned as `{"ok":false,"error":"..."}` with an appropriate status code.
 Decode failures from bad files are returned as `{"ok":false,"error":"..."}` with
@@ -89,10 +90,10 @@ A `.olvimod` file is a small JSON descriptor (not executable code):
 {
   "id": "tga",
   "name": "Truevision TGA",
-  "version": "26.12.21-dev",
+  "version": "26.12.21",
   "build_flag": "-DOLVI_FMT_TGA",
   "source": "formats/tga/tga.c",
-  "status": "preview",
+  "status": "built-in",
   "description": "..."
 }
 ```
