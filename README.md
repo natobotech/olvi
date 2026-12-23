@@ -1,10 +1,6 @@
 # OLVI (Old Files Viewer)
 
 <p align="center">
-  <img src="assets/banner.png" alt="OLVI - Old Files Viewer" width="100%" />
-</p>
-
-<p align="center">
   <img src="assets/olvi_logo_v2.svg" alt="OLVI logo" width="128" />
 </p>
 
