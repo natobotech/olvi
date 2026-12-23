@@ -1,4 +1,4 @@
-# build
+# Build outputs
 /build/
 /dist/
 /out/
@@ -8,14 +8,44 @@
 *.dll
 *.a
 *.lib
+*.so
+*.dylib
 *.pdb
+*.ilk
+*.exp
+*.map
 *.dSYM/
 
-# editors
+# Local runtime state (installed .olvimod descriptors, service logs)
+/modules/
+*.log
+*.pid
+
+# .NET / Visual Studio (apps/viewer-win)
+[Bb]in/
+[Oo]bj/
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.nupkg
+TestResults/
+
+# Editors and IDEs
 .vscode/
 .idea/
 *.swp
+*.swo
+*~
+*.bak
+*.tmp
 
-# OS
+# Compiler / tooling caches
+compile_commands.json
+.cache/
+
+# OS files
 .DS_Store
 Thumbs.db
+desktop.ini
