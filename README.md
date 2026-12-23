@@ -13,13 +13,15 @@ It is designed to be maintainable for 20+ years.
 
 PICT decode is intentionally deferred (detect-only stub) because QuickDraw is complex; the rest of the listed formats decode and export to PNG.
 
-## Status
+## Status (v0.1.0)
 
 - Core + CLI: **working**.
 - Formats: **PCX (v1), TGA (v1), IFF/ILBM (v1), MacPaint (v1)**. **PICT**: detect-only stub (decode deferred).
 - Export: **PNG**.
 - Optional UI: **working** (local web UI + zero-dep C service, with preview and a Get Formats module manager).
 - Optional Windows host: **working** (WinForms + WebView2, launches the local service).
+
+See CHANGELOG.md.
 
 ## Goals
 

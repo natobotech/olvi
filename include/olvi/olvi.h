@@ -15,7 +15,7 @@ extern "C" {
 #endif
 
 /* Library version. */
-#define OLVI_VERSION_STRING "0.1.0-dev"
+#define OLVI_VERSION_STRING "0.1.0"
 
 typedef struct OlviContext {
     OlviLimits limits;

@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build-test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build and test (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          ./scripts/build_linux.sh
+          ./scripts/run_tests.sh
+          ./build/olvi formats
+          ./build/olvi detect samples/pcx/minimal_2x2_8bit.pcx
+
+      - name: Build and test (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          ./scripts/build_windows.ps1
+          ./scripts/run_tests.ps1
+          ./build/olvi.exe formats
+          ./build/olvi.exe detect samples/pcx/minimal_2x2_8bit.pcx
