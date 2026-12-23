@@ -1,3 +1,5 @@
+> **Beta version:** This is a beta release; breaking changes can happen.
+
 # OLVI (Old Files Viewer)
 
 <p align="center">
